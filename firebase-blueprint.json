@@ -1,0 +1,307 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile inside the sweater garment factory",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "factoryName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "cardNumber": { "type": "string" },
+        "lineNumber": { "type": "string" },
+        "avatarUrl": { "type": "string" }
+      },
+      "required": ["id", "name", "factoryName", "cardNumber"]
+    },
+    "Style": {
+      "title": "Style",
+      "description": "Sweater style specification document",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "styleName": { "type": "string" },
+        "styleCode": { "type": "string" },
+        "buyer": { "type": "string" },
+        "quantity": { "type": "number" },
+        "orderDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["In Progress", "Completed", "Pending"] }
+      },
+      "required": ["id", "styleName", "styleCode"]
+    },
+    "LewardNote": {
+      "title": "LewardNote",
+      "description": "Daily work note layer and cutting card details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "layNo": { "type": "string" },
+        "rollNo": { "type": "string" },
+        "cuttingRatio": { "type": "string" },
+        "fabricConsumption": { "type": "number" },
+        "totalBundles": { "type": "number" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "layNo"]
+    },
+    "CompleteNote": {
+      "title": "CompleteNote",
+      "description": "Hourly / fixed salary production logging sheet",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "lotNo": { "type": "string" },
+        "packedQuantity": { "type": "number" },
+        "cartoonCount": { "type": "number" },
+        "qualityPassedStatus": { "type": "string", "enum": ["Passed", "Partial", "Pending"] },
+        "date": { "type": "string" },
+        "cardNumber": { "type": "string" },
+        "lineNumber": { "type": "string" }
+      },
+      "required": ["id", "lotNo", "date"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Interactive and secure real-time message posted on the floor coordinate channel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sender": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "cardNumber": { "type": "string" },
+        "lineNumber": { "type": "string" },
+        "avatarUrl": { "type": "string" }
+      },
+      "required": ["id", "sender", "text"]
+    },
+    "ProblemReport": {
+      "title": "ProblemReport",
+      "description": "Interactive, community issue or floor hazard reports",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string", "enum": ["Machine Breakdown", "Yarn Shortage", "Electric Issue", "Operator Absent", "Other"] },
+        "desc": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Resolved"] },
+        "reportedBy": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "category", "desc", "status"]
+    },
+    "QILog": {
+      "title": "QILog",
+      "description": "Quality Inspection logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "lotNo": { "type": "string" },
+        "inspectionType": { "type": "string" },
+        "majorDefects": { "type": "string" },
+        "minorDefectsCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Qualified", "Defected"] },
+        "inspectorName": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "lotNo", "status"]
+    },
+    "SalarySlip": {
+      "title": "SalarySlip",
+      "description": "Salary slips and piece wage calculations details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "workerName": { "type": "string" },
+        "cardNo": { "type": "string" },
+        "pieceCount": { "type": "number" },
+        "ratePerPiece": { "type": "number" },
+        "totalSalary": { "type": "number" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "workerName", "cardNo", "totalSalary"]
+    },
+    "Worker": {
+      "title": "Worker",
+      "description": "Employee in the knitting/sewing floor",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "cardNo": { "type": "string" },
+        "grade": { "type": "string", "enum": ["A", "B", "C"] },
+        "phone": { "type": "string" },
+        "shift": { "type": "string", "enum": ["Day", "Night"] },
+        "isPresent": { "type": "boolean" }
+      },
+      "required": ["id", "name", "cardNo"]
+    },
+    "ProductionHour": {
+      "title": "ProductionHour",
+      "description": "Hourly target vs actual production tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "hour": { "type": "string" },
+        "target": { "type": "number" },
+        "actual": { "type": "number" },
+        "rejected": { "type": "number" },
+        "lineNo": { "type": "string" }
+      },
+      "required": ["id", "hour", "target", "actual"]
+    },
+    "VipNote": {
+      "title": "VipNote",
+      "description": "High importance memo for senior administration notice",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "title", "content"]
+    },
+    "SupervisorHandover": {
+      "title": "SupervisorHandover",
+      "description": "Shift handover logs between supervisors",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "supervisorName": { "type": "string" },
+        "targetLine": { "type": "string" },
+        "remarks": { "type": "string" },
+        "activeStatus": { "type": "string", "enum": ["On Shift", "Handed Over"] },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "supervisorName", "targetLine", "remarks"]
+    },
+    "LewardWorker": {
+      "title": "LewardWorker",
+      "description": "Leward piece-rate worker profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "creatorUserId": { "type": "string" },
+        "name": { "type": "string" },
+        "cardNo": { "type": "string" },
+        "lineNo": { "type": "string" },
+        "designation": { "type": "string" }
+      },
+      "required": ["id", "creatorUserId", "name", "cardNo"]
+    },
+    "LewardWorkRecord": {
+      "title": "LewardWorkRecord",
+      "description": "Detailed multi-operational piece counts recorded per style/date for a leward worker",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "workerId": { "type": "string" },
+        "creatorUserId": { "type": "string" },
+        "styleNumber": { "type": "string" },
+        "pocket": { "type": "number" },
+        "stitch": { "type": "number" },
+        "shoulder": { "type": "number" },
+        "armhole": { "type": "number" },
+        "sidejoint": { "type": "number" },
+        "neck": { "type": "number" },
+        "body": { "type": "number" },
+        "hood": { "type": "number" },
+        "paiping": { "type": "number" },
+        "placket": { "type": "number" },
+        "ribCuff": { "type": "number" },
+        "bottom": { "type": "number" },
+        "vJoint": { "type": "number" },
+        "pottyJoint": { "type": "number" },
+        "sample": { "type": "number" },
+        "complete": { "type": "number" },
+        "newOption": { "type": "number" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "workerId", "creatorUserId", "styleNumber", "date"]
+    },
+    "SponsoredAd": {
+      "title": "SponsoredAd",
+      "description": "Specifies advertisement cards displayed in design listings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "buttonText": { "type": "string" },
+        "buttonUrl": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "gradientFrom": { "type": "string" },
+        "gradientTo": { "type": "string" },
+        "textColor": { "type": "string" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "title", "text", "buttonText", "buttonUrl", "gradientFrom", "gradientTo", "textColor", "isActive"]
+    }
+  },
+  "firestore": {
+    "userProfiles": {
+      "schema": "UserProfile",
+      "description": "Storage collection for verified employee profiles"
+    },
+    "styles": {
+      "schema": "Style",
+      "description": "Core documents for knit/sewing garments style sheets"
+    },
+    "lewardNotes": {
+      "schema": "LewardNote",
+      "description": "Leward laying records catalog"
+    },
+    "completeNotes": {
+      "schema": "CompleteNote",
+      "description": "Sleeve and neck packing sheets"
+    },
+    "chats": {
+      "schema": "ChatMessage",
+      "description": "Real-time chat coordinate stream"
+    },
+    "problems": {
+      "schema": "ProblemReport",
+      "description": "Safety hazards and broken machine records feed"
+    },
+    "qiLogs": {
+      "schema": "QILog",
+      "description": "Quality Audit inspections collection"
+    },
+    "salarySlips": {
+      "schema": "SalarySlip",
+      "description": "Stored calculated wage receipts for payroll"
+    },
+    "workers": {
+      "schema": "Worker",
+      "description": "Stored active workers data list and status"
+    },
+    "productionHours": {
+      "schema": "ProductionHour",
+      "description": "Stored hourly target and actual counts on sewing/knitting line"
+    },
+    "vipNotes": {
+      "schema": "VipNote",
+      "description": "Stored VIP notifications for administrators"
+    },
+    "handovers": {
+      "schema": "SupervisorHandover",
+      "description": "Stored shift handover logs between supervisors"
+    },
+    "lewardWorkers": {
+      "schema": "LewardWorker",
+      "description": "Stored Leward piece-rate worker master profiles"
+    },
+    "lewardWorkRecords": {
+      "schema": "LewardWorkRecord",
+      "description": "Stored daily operational work logs for Leward piece workers"
+    },
+    "sponsoredAds": {
+      "schema": "SponsoredAd",
+      "description": "Stored promotional copy and sponsored advertisement banners shown to users"
+    }
+  }
+}

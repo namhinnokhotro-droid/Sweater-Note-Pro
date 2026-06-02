@@ -1,0 +1,113 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable global helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 2. UserProfiles collection rules
+    match /userProfiles/{profileId} {
+      allow read, write: if true; // Open to ensure easy registration of employees and real-time syncing
+    }
+
+    // 3. Styles collection rules
+    match /styles/{styleId} {
+      allow read, write: if true;
+    }
+
+    // 4. LewardNotes (Daily Work Note) rules
+    match /lewardNotes/{noteId} {
+      allow read, write: if true;
+    }
+
+    // 5. CompleteNotes rules
+    match /completeNotes/{noteId} {
+      allow read, write: if true;
+    }
+
+    // 6. Shared Coordinates Chats rules
+    match /chats/{chatId} {
+      allow read, write: if true;
+    }
+
+    // 7. Safety & breakdown Problem reports rules
+    match /problems/{problemId} {
+      allow read, write: if true;
+    }
+
+    // 8. Quality check inspector logs rules
+    match /qiLogs/{logId} {
+      allow read, write: if true;
+    }
+
+    // 9. Payroll Wage SalarySlips rules
+    match /salarySlips/{slipId} {
+      allow read, write: if true;
+    }
+
+    // 10. Workers collection rules
+    match /workers/{workerId} {
+      allow read, write: if true;
+    }
+
+    // 11. Production hours collection rules
+    match /productionHours/{hourId} {
+      allow read, write: if true;
+    }
+
+    // 12. VIP Notes collection rules
+    match /vipNotes/{noteId} {
+      allow read, write: if true;
+    }
+
+    // 13. Handovers collection rules
+    match /handovers/{handoverId} {
+      allow read, write: if true;
+    }
+
+    // 14. Leward Workers collection rules
+    match /lewardWorkers/{workerId} {
+      allow read, write: if true;
+    }
+
+    // 15. Leward Work Records collection rules
+    match /lewardWorkRecords/{recordId} {
+      allow read, write: if true;
+    }
+
+    // 16. Timesheet Configs collection rules
+    match /timesheetConfigs/{configId} {
+      allow read, write: if true;
+    }
+
+    // 17. Timesheet Grids collection rules
+    match /timesheetGrids/{gridId} {
+      allow read, write: if true;
+    }
+
+    // 18. Manpower Reports collection rules
+    match /manpowerReports/{reportId} {
+      allow read, write: if true;
+    }
+
+    // 19. Custom Production Reports collection rules
+    match /customProdReports/{reportId} {
+      allow read, write: if true;
+    }
+
+    // 20. Sponsored Advertisement banners rules
+    match /sponsoredAds/{adId} {
+      allow read, write: if true;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sweater Note MD",
+  "description": "A full-scale, bilingual smart management application engineered for sweater manufacturing, compliance advising, and production monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
